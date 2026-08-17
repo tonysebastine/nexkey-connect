@@ -1,0 +1,35 @@
+name: Android CI
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: gradle
+
+      - name: Make Gradle Wrapper Executable
+        run: chmod +x Nexkey-AnDroid/gradlew
+
+      - name: Build Debug APK
+        run: cd Nexkey-AnDroid && ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          files: Nexkey-AnDroid/app/build/outputs/apk/debug/app-debug.apk
