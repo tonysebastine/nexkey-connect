@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(pcbu_common)
+project(nexkey_common)
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
@@ -66,7 +66,7 @@ elseif(UNIX)
     )
 endif()
 
-add_library(pcbu_common
+add_library(nexkey_common
         src/connection/SocketDefs.h
         src/connection/BaseConnection.cpp
         src/connection/BaseConnection.h
@@ -120,11 +120,11 @@ add_library(pcbu_common
         src/utils/I18n.h
         ${PLATFORM_SRC}
 )
-target_include_directories(pcbu_common PUBLIC
+target_include_directories(nexkey_common PUBLIC
         src
         ${cpp_httplib_SOURCE_DIR}
 )
-target_link_libraries(pcbu_common PUBLIC
+target_link_libraries(nexkey_common PUBLIC
         Threads::Threads
         nlohmann_json::nlohmann_json
         spdlog::spdlog
@@ -154,7 +154,7 @@ add_custom_command(
     VERBATIM
 )
 add_custom_target(update_commit DEPENDS ${COMMIT_HEADER_FILE})
-add_dependencies(pcbu_common update_commit)
+add_dependencies(nexkey_common update_commit)
 
 # Json headers
 function(embed_json TARGET JSON_FILE VARIABLE_PREFIX)
@@ -195,8 +195,8 @@ function(embed_json TARGET JSON_FILE VARIABLE_PREFIX)
     add_custom_target(generate_json_header_${VARIABLE_PREFIX} DEPENDS ${GENERATED_HEADER})
     add_dependencies(${TARGET} generate_json_header_${VARIABLE_PREFIX})
 endfunction()
-embed_json(pcbu_common res/en_US.json LANG_EN_US)
-embed_json(pcbu_common res/de_DE.json LANG_DE_DE)
-embed_json(pcbu_common res/zh_CN.json LANG_ZH_CN)
-embed_json(pcbu_common res/pt_PT.json LANG_PT_PT)
-embed_json(pcbu_common res/pt_BR.json LANG_PT_BR)
+embed_json(nexkey_common res/en_US.json LANG_EN_US)
+embed_json(nexkey_common res/de_DE.json LANG_DE_DE)
+embed_json(nexkey_common res/zh_CN.json LANG_ZH_CN)
+embed_json(nexkey_common res/pt_PT.json LANG_PT_PT)
+embed_json(nexkey_common res/pt_BR.json LANG_PT_BR)

@@ -1,9 +1,9 @@
-import QtQuick
+﻿import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Window
 import QtQuick.Dialogs
-import PCBioUnlock
+import NexKey
 
 ApplicationWindow {
     id: window
@@ -12,19 +12,61 @@ ApplicationWindow {
     minimumWidth: 1024
     minimumHeight: 768
     visible: true
-    title: 'PC Bio Unlock'
+    title: 'NexKey'
 
     property bool canClose: true
     onClosing: function(close) { close.accepted = window.canClose }
 
+    background: Rectangle {
+        color: Theme.background
+        
+        Rectangle {
+            width: parent.width * 0.6
+            height: parent.height * 0.6
+            radius: width / 2
+            x: parent.width * 0.7
+            y: -height * 0.3
+            color: Theme.primary
+            opacity: 0.12
+        }
+        
+        Rectangle {
+            width: parent.width * 0.5
+            height: parent.height * 0.5
+            radius: width / 2
+            x: -width * 0.2
+            y: parent.height * 0.7
+            color: Theme.secondary
+            opacity: 0.08
+        }
+    }
+
     ColumnLayout {
         anchors.fill: parent
-        anchors.margins: 25
-        Label {
-            id: title
-            text: 'PC Bio Unlock'
-            font.pointSize: 36
+        anchors.margins: 30
+        spacing: 20
+
+        RowLayout {
+            Layout.fillWidth: true
+            
+            ColumnLayout {
+                spacing: 4
+                Label {
+                    id: title
+                    text: 'NexKey'
+                    color: Theme.textPrimary
+                    font.pointSize: 28
+                    font.bold: true
+                }
+                Label {
+                    text: 'Secure desktop authentication'
+                    color: Theme.textSecondary
+                    font.pointSize: 11
+                }
+            }
+            Item { Layout.fillWidth: true }
         }
+
         Loader {
             id: viewLoader
             Layout.fillWidth: true
@@ -65,7 +107,7 @@ ApplicationWindow {
                 wrapMode: Text.WordWrap
                 text: skipPasswordCheckDialog.message
             }
-            CheckBox {
+            NovaCheckBox {
                 id: skipPasswordCheckBox
                 text: QI18n.Get('skip_password_check')
             }
@@ -150,3 +192,5 @@ ApplicationWindow {
         }
     }
 }
+
+

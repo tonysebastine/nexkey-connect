@@ -1,12 +1,8 @@
-# PC Bio Unlock
+# NexKey
 
 **Unlock your PC with your phone.** Instead of typing your password at the login screen, the lock screen or a permission prompt, just confirm it with your fingerprint or face on your Android phone.
 
-This repository holds the desktop app. The phone app is available on Google Play:
-
-<a href="https://play.google.com/store/apps/details?id=com.meisapps.pcbiounlock" target="_blank">
-<img alt="Get it on Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="80">
-</a>
+This repository holds the desktop app.
 
 > [!WARNING]
 > macOS support is considered experimental and not ready for end users.
@@ -19,7 +15,7 @@ This repository holds the desktop app. The phone app is available on Google Play
 - Pair by scanning a QR code, or by entering a pairing code by hand
 - Pair multiple phones, and different phones for different user accounts
 - Wake your PC with Wake-on-LAN before unlocking it
-- Windows and Linux on x64 and ARM, plus macOS\* on Apple Silicon
+- Windows and Linux on x64 and ARM
 
 ### Where it works
 
@@ -31,14 +27,9 @@ This repository holds the desktop app. The phone app is available on Google Play
 - Login and lock screen (GDM, SDDM, LightDM, KDE, Cinnamon, Hyprlock)
 - `sudo` and `polkit`
 
-**macOS**\*
-- `sudo` and system permission prompts
-
-\* experimental
-
 ## Installation
 
-Download the latest release for your system from the [releases page](https://github.com/MeisApps/pcbu-desktop/releases), then follow the [installation guide](https://meis-apps.com/pc-bio-unlock/how-to-install), which walks through the system requirements, the setup and the pairing.
+Download the latest release for your system from the releases page, then follow the installation guide, which walks through the system requirements, the setup and the pairing.
 
 ## How it works
 
@@ -58,7 +49,7 @@ If anything ever goes wrong, nothing is lost: hold <kbd>Left Ctrl</kbd> + <kbd>L
 
 ## Security & privacy
 
-PC Bio Unlock is designed so that using it does not make your PC easier to break into.
+NexKey is designed so that using it does not make your PC easier to break into.
 
 **Your password never leaves your PC.** It is stored encrypted, and the key to it lives only on your paired phone. Your phone never sees your password, it only holds the key, and the password is never sent over the network or to anyone else. Without your phone the stored copy is unreadable, so someone who takes the file off your PC gets nothing usable. On top of that, the file is locked down so that only the system can access it.
 
@@ -66,13 +57,13 @@ PC Bio Unlock is designed so that using it does not make your PC easier to break
 
 **Everything is end-to-end encrypted.** Pairing and unlocking are protected with modern authenticated encryption (AES-256-GCM), with keys that are exchanged out of band through the QR code you scan. Every message is signed against tampering and carries a timestamp, so recorded traffic cannot be replayed later to unlock your PC. Each unlock also has to answer a one-time challenge, so an old response is worthless.
 
-**Nothing leaves your network.** There is no account and no telemetry. Whatever your PC and your phone say to each other is encrypted with keys that only those two devices hold, so it is unreadable to anyone else, including us. The only requests that leave your network are the check for a new version and, if you decide to install one, the download itself.
+**Nothing leaves your network.** There is no account and no telemetry. Whatever your PC and your phone say to each other is encrypted with keys that only those two devices hold, so it is unreadable to anyone else. The only requests that leave your network are the check for a new version and, if you decide to install one, the download itself.
 
 **Your PC stays closed.** The app only accepts connections while you are pairing or while an unlock is actually running, and stops listening again as soon as it is done.
 
 **It's auditable.** The full source of both the app and the login components is in this repository, under the GPL.
 
-Found a security issue? Please report it privately through [GitHub security advisories](https://github.com/MeisApps/pcbu-desktop/security/advisories) instead of a public issue.
+Found a security issue? Please report it privately through GitHub security advisories instead of a public issue.
 
 ## Building from source
 

@@ -1,9 +1,9 @@
-import QtQuick
+﻿import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Window
 import QtQuick.Dialogs
-import PCBioUnlock
+import NexKey
 
 ApplicationWindow {
     property string deviceId: ""
@@ -35,7 +35,7 @@ ApplicationWindow {
                 text: QI18n.Get('initializing')
             }
         }
-        Button {
+        NovaButton {
             id: btnUnlockAction
             Layout.fillWidth: true
             Layout.leftMargin: 20
@@ -67,3 +67,5 @@ ApplicationWindow {
         btnUnlockAction.text = text
     }
 }
+
+

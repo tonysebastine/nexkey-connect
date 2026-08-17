@@ -62,24 +62,24 @@ mkdir build || true
 cd build
 if [[ "$PLATFORM" == "win" ]]; then
   cmake ../../ -DCMAKE_BUILD_TYPE=Release -DTARGET_ARCH="$ARCH" -DQT_BASE_DIR="$QT_BASE_DIR" -G "Visual Studio 18 2026" -A "$VS_ARCH" -DCMAKE_GENERATOR_PLATFORM="$VS_ARCH" -DMSVC_STATIC_LINK=1
-  cmake --build . --target "win-pcbiounlock" --config Release -- /maxcpucount:"$BUILD_CORES"
+  cmake --build . --target "win-nexkey" --config Release -- /maxcpucount:"$BUILD_CORES"
 
   rm -Rf ./*
   cmake ../../ -DCMAKE_BUILD_TYPE=Release -DTARGET_ARCH="$ARCH" -DQT_BASE_DIR="$QT_BASE_DIR" -G "Visual Studio 18 2026" -A "$VS_ARCH" -DCMAKE_GENERATOR_PLATFORM="$VS_ARCH"
-  cmake --build . --target "pcbu_desktop" --config Release -- /maxcpucount:"$BUILD_CORES"
+  cmake --build . --target "nexkey_desktop" --config Release -- /maxcpucount:"$BUILD_CORES"
 else
   cmake ../../ -DCMAKE_BUILD_TYPE=Release -DTARGET_ARCH="$ARCH" -DQT_BASE_DIR="$QT_BASE_DIR"
-  cmake --build . --target "pcbu_auth" --config Release -- -j"$BUILD_CORES"
-  cmake --build . --target "pam_pcbiounlock" --config Release -- -j"$BUILD_CORES"
-  cmake --build . --target "pcbu_desktop" --config Release -- -j"$BUILD_CORES"
+  cmake --build . --target "nexkey_auth" --config Release -- -j"$BUILD_CORES"
+  cmake --build . --target "pam_nexkey" --config Release -- -j"$BUILD_CORES"
+  cmake --build . --target "nexkey_desktop" --config Release -- -j"$BUILD_CORES"
 fi
 
 # Package
 if [[ "$PLATFORM" == "win" ]]; then
   mkdir -p installer_dir || true
-  cp desktop/Release/pcbu_desktop.exe installer_dir/
-  "$WIN_MT_PATH" -manifest ../win/requireAdmin.manifest -outputresource:installer_dir/pcbu_desktop.exe
-  "$WIN_QT_PATH/bin/windeployqt" --qmldir ../../desktop/qml installer_dir/pcbu_desktop.exe
+  cp desktop/Release/nexkey_desktop.exe installer_dir/
+  "$WIN_MT_PATH" -manifest ../win/requireAdmin.manifest -outputresource:installer_dir/nexkey_desktop.exe
+  "$WIN_QT_PATH/bin/windeployqt" --qmldir ../../desktop/qml installer_dir/nexkey_desktop.exe
   if [[ "$ARCH" == "arm64" ]]; then # ToDo: Workaround for no windeployqt on arm64
     find "installer_dir/" -type f -name "*.dll" | while read -r dll_file; do
       file_name=$(basename "$dll_file")
@@ -96,7 +96,7 @@ if [[ "$PLATFORM" == "win" ]]; then
   fi
 
   iscc ../win/installer.iss
-  mv mysetup.exe PCBioUnlock-Setup-"$ARCH".exe
+  mv mysetup.exe NexKey-Setup-"$ARCH".exe
 elif [[ "$PLATFORM" == "linux" ]]; then
   wget "https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-$LINUX_ARCH.AppImage" && chmod +x ./linuxdeploy-"$LINUX_ARCH".AppImage
   wget "https://github.com/darealshinji/linuxdeploy-plugin-checkrt/releases/download/continuous/linuxdeploy-plugin-checkrt.sh" && chmod +x ./linuxdeploy-plugin-checkrt.sh
@@ -104,15 +104,15 @@ elif [[ "$PLATFORM" == "linux" ]]; then
   rm -Rf appimage_dir/ || true
   mkdir -p appimage_dir/usr/bin || true
   mkdir -p appimage_dir/usr/share/icons/hicolor/256x256/apps || true
-  cp desktop/pcbu_desktop appimage_dir/usr/bin/
+  cp desktop/nexkey_desktop appimage_dir/usr/bin/
   cp ../linux/run-app.sh appimage_dir/usr/bin/
-  cp ../../desktop/res/icons/icon.png appimage_dir/usr/share/icons/hicolor/256x256/apps/PCBioUnlock.png
+  cp ../../desktop/res/icons/icon.png appimage_dir/usr/share/icons/hicolor/256x256/apps/NexKey.png
   chmod +x appimage_dir/usr/bin/run-app.sh
 
   export QML_SOURCES_PATHS="../../desktop/qml"
   export EXTRA_QT_MODULES="svg;waylandcompositor"
   export EXTRA_PLATFORM_PLUGINS="libqwayland.so"
-  ./linuxdeploy-"$LINUX_ARCH".AppImage --appdir appimage_dir --plugin checkrt --desktop-file ../linux/PCBioUnlock.desktop
+  ./linuxdeploy-"$LINUX_ARCH".AppImage --appdir appimage_dir --plugin checkrt --desktop-file ../linux/NexKey.desktop
   wget "https://github.com/linuxdeploy/linuxdeploy-plugin-qt/releases/download/continuous/linuxdeploy-plugin-qt-$LINUX_ARCH.AppImage" && chmod +x ./linuxdeploy-plugin-qt-"$LINUX_ARCH".AppImage
   ./linuxdeploy-plugin-qt-"$LINUX_ARCH".AppImage --appdir appimage_dir
   rm ./linuxdeploy-plugin-qt-"$LINUX_ARCH".AppImage

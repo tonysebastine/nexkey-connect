@@ -10,11 +10,11 @@
 #include "utils/ResourceHelper.h"
 #include "utils/StringUtils.h"
 
-#define LIB_MODULE_FILE "win-pcbiounlock.dll"
-#define CRED_PROVIDER_NAME "win-pcbiounlock"
-#define CRED_PROVIDER_GUID "{74A23DE2-B81D-46EC-E129-CD32507ED716}"
-#define APP_FIREWALL_RULE_NAME "PC Bio Unlock"
-#define LOGONUI_FIREWALL_RULE_NAME "LogonUI (PC Bio Unlock)"
+#define LIB_MODULE_FILE "win-nexkey.dll"
+#define CRED_PROVIDER_NAME "win-nexkey"
+#define CRED_PROVIDER_GUID "{74A23DE2-B81D-46EC-E129-CD32507ED717}"
+#define APP_FIREWALL_RULE_NAME "NexKey"
+#define LOGONUI_FIREWALL_RULE_NAME "LogonUI (NexKey)"
 
 std::filesystem::path ServiceInstaller_GetSysDir() {
   wchar_t sysDir[MAX_PATH]{};

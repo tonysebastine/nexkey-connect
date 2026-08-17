@@ -1,8 +1,8 @@
-import QtQuick
+﻿import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 
-import PCBioUnlock
+import NexKey
 import 'qrc:/ui/base'
 
 StepForm {
@@ -16,9 +16,9 @@ StepForm {
             spacing: 25
             ButtonGroup {
                 id: methodRadioGroup
-                onClicked: function(button) {
+                onClicked: function(NovaButton) {
                     let data = PairingForm.GetData();
-                    data.pairingMethod = button.methodStr;
+                    data.pairingMethod = NovaButton.methodStr;
                     PairingForm.SetData(data);
                 }
             }
@@ -87,3 +87,5 @@ StepForm {
         }
     }
 }
+
+

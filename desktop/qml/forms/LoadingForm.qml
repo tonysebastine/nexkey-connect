@@ -1,8 +1,8 @@
-import QtQuick
+﻿import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 
-import PCBioUnlock
+import NexKey
 import 'qrc:/ui/base'
 
 Form {
@@ -37,7 +37,7 @@ Form {
                 id: loadOutputTextArea
                 readOnly: true
             }
-            Button {
+            NovaButton {
                 id: loadOkButton
                 Layout.minimumWidth: 100
                 Layout.minimumHeight: 50
@@ -54,3 +54,5 @@ Form {
     property alias okBtn: loadOkButton
     property alias outputTxtArea: loadOutputTextArea
 }
+
+

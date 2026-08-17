@@ -1,7 +1,7 @@
-import QtQuick
+﻿import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import PCBioUnlock
+import NexKey
 
 Rectangle {
     Layout.fillWidth: true
@@ -40,3 +40,5 @@ Rectangle {
 
     default property alias content: stepFormContent.children
 }
+
+

@@ -1,9 +1,9 @@
-import QtQuick
+﻿import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Controls.Material
 
-import PCBioUnlock
+import NexKey
 import 'qrc:/ui/base'
 
 StepForm {
@@ -73,3 +73,5 @@ StepForm {
         }
     }
 }
+
+

@@ -1,7 +1,7 @@
-import QtQuick
+﻿import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import PCBioUnlock
+import NexKey
 
 Rectangle {
     Layout.fillWidth: true
@@ -20,14 +20,14 @@ Rectangle {
 
     RowLayout {
         anchors.fill: parent
-        Button {
+        NovaButton {
             Layout.minimumWidth: 100
             Layout.minimumHeight: 50
             id: stepButtonBack
             text: stepButtonsRect.backTitle
             onClicked: stepButtonsRect.backClicked()
         }
-        Button {
+        NovaButton {
             Layout.minimumWidth: 100
             Layout.minimumHeight: 50
             Layout.alignment: Qt.AlignRight
@@ -37,3 +37,5 @@ Rectangle {
         }
     }
 }
+
+

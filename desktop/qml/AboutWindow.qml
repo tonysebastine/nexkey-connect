@@ -1,8 +1,8 @@
-import QtQuick
+﻿import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Window
-import PCBioUnlock
+import NexKey
 
 ApplicationWindow {
     id: aboutWindow
@@ -41,3 +41,5 @@ ApplicationWindow {
         }
     }
 }
+
+

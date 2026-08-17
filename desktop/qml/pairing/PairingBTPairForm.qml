@@ -1,8 +1,8 @@
-import QtQuick
+﻿import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 
-import PCBioUnlock
+import NexKey
 import 'qrc:/ui/base'
 
 StepForm {
@@ -16,3 +16,5 @@ StepForm {
         to: 100
     }
 }
+
+

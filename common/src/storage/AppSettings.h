@@ -7,7 +7,7 @@
 #include <string>
 #include <vector>
 
-struct PCBUAppStorage {
+struct NexKeyAppStorage {
   std::string machineID{};
   std::string installedVersion{};
   std::string language{};
@@ -30,16 +30,16 @@ class AppSettings {
 public:
   static std::filesystem::path GetBaseDir();
 
-  static PCBUAppStorage Get();
-  static void Save(const PCBUAppStorage &storage);
+  static NexKeyAppStorage Get();
+  static void Save(const NexKeyAppStorage &storage);
 
   static void InvalidateCache();
   static void SetInstalledVersion(bool isInstalled);
 
 private:
-  static PCBUAppStorage Load();
+  static NexKeyAppStorage Load();
 
-  static PCBUAppStorage g_Cache;
+  static NexKeyAppStorage g_Cache;
   static std::mutex g_Mutex;
 
   static constexpr std::string_view SETTINGS_FILE_NAME = "app_settings.json";

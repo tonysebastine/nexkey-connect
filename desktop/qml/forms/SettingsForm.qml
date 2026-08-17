@@ -1,9 +1,9 @@
-import QtQuick
+﻿import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import QtQml.Models
 
-import PCBioUnlock
+import NexKey
 import "qrc:/ui/base"
 
 Form {
@@ -27,7 +27,7 @@ Form {
                     spacing: 14
 
                     // General
-                    GroupBox {
+                    NovaCard {
                         id: generalGroup
                         Layout.fillWidth: true
                         Layout.preferredWidth: 1
@@ -45,7 +45,7 @@ Form {
                             Label {
                                 text: '%1:'.arg(QI18n.Get('language'))
                             }
-                            ComboBox {
+                            NovaComboBox {
                                 id: langComboBox
                                 Layout.fillWidth: true
                                 Layout.minimumWidth: 0
@@ -94,7 +94,7 @@ Form {
                             }
 
                             // Debug logging
-                            CheckBox {
+                            NovaCheckBox {
                                 id: debugLogCheckBox
                                 Layout.fillWidth: true
                                 text: QI18n.Get('enable_debug_logs')
@@ -109,7 +109,7 @@ Form {
                     }
 
                     // Network
-                    GroupBox {
+                    NovaCard {
                         id: networkGroup
                         Layout.fillWidth: true
                         Layout.preferredWidth: 1
@@ -138,7 +138,7 @@ Form {
                             RowLayout {
                                 Layout.fillWidth: true
                                 spacing: 8
-                                CheckBox {
+                                NovaCheckBox {
                                     id: ipSelectAutoCheckBox
                                     text: QI18n.Get('auto_detect')
                                     checked: SettingsForm.GetSettings().serverIP === 'auto'
@@ -157,7 +157,7 @@ Form {
                                     Layout.fillWidth: true
                                 }
                             }
-                            ComboBox {
+                            NovaComboBox {
                                 id: ipSelectComboBox
                                 Layout.fillWidth: true
                                 Layout.minimumWidth: 0
@@ -174,7 +174,7 @@ Form {
                                 }
                                 visible: SettingsForm.GetSettings().serverIP === 'auto'
                             }
-                            TextField {
+                            NovaInputField {
                                 id: ipSelectTextField
                                 Layout.fillWidth: true
                                 text: SettingsForm.GetSettings().serverIP
@@ -185,7 +185,7 @@ Form {
                 }
 
                 // Ports
-                GroupBox {
+                NovaCard {
                     id: portsGroup
                     Layout.fillWidth: true
                     Layout.preferredHeight: portsGrid.implicitHeight + topPadding + bottomPadding
@@ -211,7 +211,7 @@ Form {
                                     id: discoveryHoverHandler
                                 }
                             }
-                            TextField {
+                            NovaInputField {
                                 id: pairingDiscoveryPortTextField
                                 Layout.fillWidth: true
                                 text: SettingsForm.GetSettings().pairingDiscoveryPort
@@ -230,7 +230,7 @@ Form {
                                     id: pairingPortHoverHandler
                                 }
                             }
-                            TextField {
+                            NovaInputField {
                                 id: pairingServerPortTextField
                                 Layout.fillWidth: true
                                 text: SettingsForm.GetSettings().pairingServerPort
@@ -261,7 +261,7 @@ Form {
                                     Layout.fillWidth: true
                                 }
                             }
-                            TextField {
+                            NovaInputField {
                                 id: unlockServerPortTextField
                                 Layout.fillWidth: true
                                 text: SettingsForm.GetSettings().unlockServerPort
@@ -271,7 +271,7 @@ Form {
                 }
 
                 // Connection
-                GroupBox {
+                NovaCard {
                     id: connectionGroup
                     Layout.fillWidth: true
                     Layout.preferredHeight: connectionGrid.implicitHeight + topPadding + bottomPadding
@@ -309,7 +309,7 @@ Form {
                                     Layout.fillWidth: true
                                 }
                             }
-                            TextField {
+                            NovaInputField {
                                 id: clientConnectTimeoutTextField
                                 Layout.fillWidth: true
                                 text: SettingsForm.GetSettings().clientConnectTimeout
@@ -340,7 +340,7 @@ Form {
                                     Layout.fillWidth: true
                                 }
                             }
-                            TextField {
+                            NovaInputField {
                                 id: clientConnectRetriesTextField
                                 Layout.fillWidth: true
                                 text: SettingsForm.GetSettings().clientConnectRetries
@@ -371,7 +371,7 @@ Form {
                                     Layout.fillWidth: true
                                 }
                             }
-                            TextField {
+                            NovaInputField {
                                 id: clientSocketTimeoutTextField
                                 Layout.fillWidth: true
                                 text: SettingsForm.GetSettings().clientSocketTimeout
@@ -386,7 +386,7 @@ Form {
             }
 
             // OS settings
-            GroupBox {
+            NovaCard {
                 id: serviceGroup
                 Layout.preferredHeight: serviceSettingsLayout.implicitHeight + topPadding + bottomPadding
                 Layout.alignment: Qt.AlignVCenter
@@ -485,7 +485,7 @@ Form {
                     import QtQuick
                     import QtQuick.Controls
                     import QtQuick.Layouts
-                    import PCBioUnlock
+                    import NexKey
 
                     ColumnLayout {
                         id: serviceSettingChoice%1
@@ -496,7 +496,7 @@ Form {
                         Label {
                             text: \"%2\"
                         }
-                        ComboBox {
+                        NovaComboBox {
                             Layout.fillWidth: true
                             Layout.minimumWidth: 0
                             model: %3
@@ -518,9 +518,9 @@ Form {
                 Qt.createQmlObject("
                     import QtQuick
                     import QtQuick.Controls
-                    import PCBioUnlock
+                    import NexKey
 
-                    CheckBox {
+                    NovaCheckBox {
                         id: serviceSettingCheckBox%1
                         text: \"%2\"
                         checked: %3
@@ -540,3 +540,6 @@ Form {
         }
     }
 }
+
+
+

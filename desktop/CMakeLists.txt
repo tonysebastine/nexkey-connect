@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(pcbu_desktop)
+project(nexkey_desktop)
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_AUTOMOC ON)
@@ -95,6 +95,13 @@ set(QML_FILES
         qml/base/Form.qml
         qml/base/StepForm.qml
         qml/base/StepButtons.qml
+        qml/base/Theme.qml
+        qml/base/NovaCard.qml
+        qml/base/NovaButton.qml
+        qml/base/NovaInputField.qml
+        qml/base/NovaCheckBox.qml
+        qml/base/NovaComboBox.qml
+        qml/base/NovaTabButton.qml
 
         qml/forms/MainForm.qml
         qml/forms/SettingsForm.qml
@@ -129,7 +136,7 @@ set(UI_SRC_FILES
         src/ui/helpers/I18nWrapper.cpp
         src/ui/helpers/I18nWrapper.h
 )
-qt_add_executable(pcbu_desktop
+qt_add_executable(nexkey_desktop
         ../deps/qrcodegen.cpp
         qml/resources.qrc
         res/resources.qrc
@@ -143,8 +150,8 @@ qt_add_executable(pcbu_desktop
         src/utils/ResourceHelper.h
         ${PLATFORM_SRC}
 )
-qt_add_qml_module(pcbu_desktop
-        URI PCBioUnlock
+qt_add_qml_module(nexkey_desktop
+        URI NexKey
         VERSION 1.0
         QML_FILES
         ${QML_FILES}
@@ -152,32 +159,28 @@ qt_add_qml_module(pcbu_desktop
         ${UI_SRC_FILES}
         RESOURCE_PREFIX "/qt/qml/"
 )
-target_link_libraries(pcbu_desktop PRIVATE
+target_link_libraries(nexkey_desktop PRIVATE
         Qt::Core
         Qt::Gui
         Qt::Quick
         Qt::QuickControls2
-        pcbu_common
+        nexkey_common
 )
 
-set_target_properties(pcbu_desktop PROPERTIES
+set_target_properties(nexkey_desktop PROPERTIES
         WIN32_EXECUTABLE TRUE
-        MACOSX_BUNDLE TRUE
-        MACOSX_BUNDLE_GUI_IDENTIFIER com.meisapps.PCBioUnlock
-        MACOSX_BUNDLE_INFO_PLIST ${CMAKE_SOURCE_DIR}/pkg/mac/Info.plist
 )
-install(TARGETS pcbu_desktop
-        BUNDLE  DESTINATION .
+install(TARGETS nexkey_desktop
         RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
         LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
 )
 
 if(WIN32)
-    add_custom_command(TARGET pcbu_desktop POST_BUILD
+    add_custom_command(TARGET nexkey_desktop POST_BUILD
             COMMAND Qt6::windeployqt
-            --dir "$<TARGET_FILE_DIR:pcbu_desktop>"
+            --dir "$<TARGET_FILE_DIR:nexkey_desktop>"
             --qmldir "${CMAKE_SOURCE_DIR}/desktop/qml/"
-            "$<TARGET_FILE:pcbu_desktop>"
+            "$<TARGET_FILE:nexkey_desktop>"
             COMMENT "Deploying Qt runtime dependencies..."
     )
 endif()

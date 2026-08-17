@@ -28,10 +28,10 @@ void LoggingSystem::Init(const std::string &logName, bool printToConsole) {
     if(printToConsole) {
       auto consoleSink = std::make_shared<spdlog::sinks::stdout_sink_mt>();
       consoleSink->set_level(enableDebug ? spdlog::level::debug : spdlog::level::info);
-      auto logger = spdlog::logger("pcbu_logger", {consoleSink, fileSink});
+      auto logger = spdlog::logger("nexkey_logger", {consoleSink, fileSink});
       loggerPtr = std::make_shared<spdlog::logger>(logger);
     } else {
-      auto logger = spdlog::logger("pcbu_logger", {fileSink});
+      auto logger = spdlog::logger("nexkey_logger", {fileSink});
       loggerPtr = std::make_shared<spdlog::logger>(logger);
     }
 

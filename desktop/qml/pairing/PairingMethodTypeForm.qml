@@ -1,8 +1,8 @@
-import QtQuick
+﻿import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 
-import PCBioUnlock
+import NexKey
 import "qrc:/ui/base"
 
 StepForm {
@@ -16,9 +16,9 @@ StepForm {
             spacing: 25
             ButtonGroup {
                 id: methodRadioGroup
-                onClicked: function (button) {
+                onClicked: function (NovaButton) {
                     let data = PairingForm.GetData();
-                    data.pairingMethodType = button.methodStr;
+                    data.pairingMethodType = NovaButton.methodStr;
                     PairingForm.SetData(data);
                 }
             }
@@ -61,7 +61,7 @@ StepForm {
             anchors.bottom: parent.bottom
             anchors.bottomMargin: 15
             spacing: 2
-            CheckBox {
+            NovaCheckBox {
                 id: legacyCheckBox
                 text: QI18n.Get('pairing_use_legacy_select')
                 font.pointSize: 9
@@ -82,3 +82,5 @@ StepForm {
         }
     }
 }
+
+

@@ -1,9 +1,9 @@
-import QtQuick
+﻿import QtQuick
 import QtQuick.Controls
 import QtQuick.Controls.Material
 import QtQuick.Layouts
 
-import PCBioUnlock
+import NexKey
 import 'qrc:/ui/base'
 
 StepForm {
@@ -14,7 +14,7 @@ StepForm {
         color: window.color
         ColumnLayout {
             anchors.fill: parent
-            GroupBox {
+            NovaCard {
                 Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
                 Layout.preferredWidth: parent.width / 1.8
                 ColumnLayout {
@@ -49,7 +49,7 @@ StepForm {
                                 verticalAlignment: Text.AlignVCenter
                             }
                             ColumnLayout {
-                                ComboBox {
+                                NovaComboBox {
                                     Layout.fillWidth: true
                                     id: userComboBox
                                     model: userListModel
@@ -69,7 +69,7 @@ StepForm {
                                         msAccountNoticeLabel.visible = currUser.isMicrosoftAccount;
                                     }
                                 }
-                                TextField {
+                                NovaInputField {
                                     Layout.fillWidth: true
                                     id: userTextField
                                     text: ''
@@ -80,7 +80,7 @@ StepForm {
                                         PairingForm.SetData(data);
                                     }
                                 }
-                                CheckBox {
+                                NovaCheckBox {
                                     id: userEnterManualCheckBox
                                     text: QI18n.Get('manual_enter')
                                     checked: false
@@ -110,10 +110,10 @@ StepForm {
                                 text: '%1:'.arg(QI18n.Get('password'))
                                 verticalAlignment: Text.AlignVCenter
                             }
-                            TextField {
+                            NovaInputField {
                                 Layout.fillWidth: true
                                 id: pairingPwTextField
-                                echoMode: TextField.Password
+                                echoMode: NovaInputField.Password
                                 onTextChanged: {
                                     let data = PairingForm.GetData();
                                     data.password = pairingPwTextField.text;
@@ -137,3 +137,5 @@ StepForm {
         msAccountNoticeLabel.visible = currUser.isMicrosoftAccount;
     }
 }
+
+

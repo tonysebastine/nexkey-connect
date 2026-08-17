@@ -11,7 +11,7 @@
 #include <security/pam_appl.h>
 #endif
 
-constexpr auto PCBU_AUTH_PATH = "/usr/local/sbin/pcbu_auth";
+constexpr auto PCBU_AUTH_PATH = "/usr/local/sbin/nexkey_auth";
 constexpr int PASSWORD_PIPE = 3;
 
 static int print_pam(struct pam_conv *conv, const std::string &message) {

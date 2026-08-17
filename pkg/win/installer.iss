@@ -1,10 +1,10 @@
 [Setup]
-AppName=PC Bio Unlock
-AppVerName=PC Bio Unlock
+AppName=NexKey
+AppVerName=NexKey
 WizardStyle=modern
-DefaultDirName={autopf}\PCBioUnlock
-DefaultGroupName=PC Bio Unlock
-UninstallDisplayIcon={app}\pcbu_desktop.exe
+DefaultDirName={autopf}\NexKey
+DefaultGroupName=NexKey
+UninstallDisplayIcon={app}\nexkey_desktop.exe
 Compression=lzma2
 SolidCompression=yes
 OutputDir=..\build\
@@ -18,13 +18,13 @@ ArchitecturesInstallIn64BitMode={#GetEnv('ARCH')}
 Source: "..\build\installer_dir\*"; DestDir: "{app}"; Flags: recursesubdirs
 
 [UninstallDelete]
-Type: files; Name: "{win}\System32\win-pcbiounlock.dll"
+Type: files; Name: "{win}\System32\win-nexkey.dll"
 
 [Icons]
-Name: "{group}\PC Bio Unlock"; Filename: "{app}\pcbu_desktop.exe"
+Name: "{group}\NexKey"; Filename: "{app}\nexkey_desktop.exe"
 
 [Run]
-Filename: "{app}\pcbu_desktop.exe"; Description: "Launch PC Bio Unlock"; Verb: runas; Flags: postinstall nowait skipifsilent runascurrentuser shellexec
+Filename: "{app}\nexkey_desktop.exe"; Description: "Launch NexKey"; Verb: runas; Flags: postinstall nowait skipifsilent runascurrentuser shellexec
 
 [Code]
 const

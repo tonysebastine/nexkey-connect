@@ -12,21 +12,21 @@
 #include <spdlog/fmt/xchar.h>
 #endif
 
-PCBUAppStorage AppSettings::g_Cache{};
+NexKeyAppStorage AppSettings::g_Cache{};
 std::mutex AppSettings::g_Mutex{};
 
 std::filesystem::path AppSettings::GetBaseDir() {
 #ifdef WINDOWS
   wchar_t szPath[MAX_PATH]{};
   if(SHGetFolderPathW(nullptr, CSIDL_COMMON_APPDATA, nullptr, 0, szPath) == S_OK)
-    return fmt::format(L"{}\\PCBioUnlock", szPath);
-  return "C:\\ProgramData\\PCBioUnlock";
+    return fmt::format(L"{}\\NexKey", szPath);
+  return "C:\\ProgramData\\NexKey";
 #else
-  return {"/etc/pc-bio-unlock"};
+  return {"/etc/nexkey"};
 #endif
 }
 
-PCBUAppStorage AppSettings::Get() {
+NexKeyAppStorage AppSettings::Get() {
   std::unique_lock lock(g_Mutex);
   if(!g_Cache.machineID.empty())
     return g_Cache;
@@ -34,12 +34,12 @@ PCBUAppStorage AppSettings::Get() {
   return g_Cache;
 }
 
-PCBUAppStorage AppSettings::Load() {
+NexKeyAppStorage AppSettings::Load() {
   std::string machineID{};
   try {
     auto jsonData = Shell::ReadBytes(GetBaseDir() / SETTINGS_FILE_NAME);
     auto json = nlohmann::json::parse(jsonData);
-    auto settings = PCBUAppStorage();
+    auto settings = NexKeyAppStorage();
     bool save = false;
     try {
       machineID = json["machineID"];
@@ -71,7 +71,7 @@ PCBUAppStorage AppSettings::Load() {
     return settings;
   } catch(const std::exception &ex) {
     spdlog::error("Failed reading app storage: {}", ex.what());
-    auto def = PCBUAppStorage();
+    auto def = NexKeyAppStorage();
     def.machineID = machineID.empty() ? StringUtils::RandomString(32) : machineID;
     def.language = "auto";
     def.serverIP = "auto";
@@ -93,7 +93,7 @@ PCBUAppStorage AppSettings::Load() {
   }
 }
 
-void AppSettings::Save(const PCBUAppStorage &storage) {
+void AppSettings::Save(const NexKeyAppStorage &storage) {
   std::unique_lock lock(g_Mutex);
   try {
     nlohmann::json json = {

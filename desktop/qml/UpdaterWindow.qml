@@ -1,9 +1,9 @@
-import QtQuick
+﻿import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Window
 import QtQuick.Dialogs
-import PCBioUnlock
+import NexKey
 
 ApplicationWindow {
     id: updaterWindow
@@ -47,7 +47,7 @@ ApplicationWindow {
         RowLayout {
             Layout.fillWidth: true
             Layout.alignment: Qt.AlignBottom | Qt.AlignRight
-            Button {
+            NovaButton {
                 id: downloadButton
                 text: QI18n.Get('download')
                 onClicked: {
@@ -56,7 +56,7 @@ ApplicationWindow {
                     UpdaterWindow.OnDownloadClicked(updaterWindow)
                 }
             }
-            Button {
+            NovaButton {
                 id: ignoreButton
                 text: QI18n.Get('ignore')
                 onClicked: {
@@ -84,3 +84,5 @@ ApplicationWindow {
         messageDialog.visible = true;
     }
 }
+
+
