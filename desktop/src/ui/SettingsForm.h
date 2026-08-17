@@ -4,6 +4,8 @@
 #include <QObject>
 #include <QStringList>
 #include <QtQmlIntegration>
+#include <cstdint>
+#include <vector>
 
 #include "installer/ServiceInstaller.h"
 #include "storage/AppSettings.h"
