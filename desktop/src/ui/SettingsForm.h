@@ -12,7 +12,7 @@ struct AppSettingsModel {
   Q_GADGET
 public:
   AppSettingsModel() = default;
-  explicit AppSettingsModel(const PCBUAppStorage &settings) {
+  explicit AppSettingsModel(const NexKeyAppStorage &settings) {
     machineID = QString::fromStdString(settings.machineID);
     installedVersion = QString::fromUtf8(settings.installedVersion);
     language = QString::fromUtf8(settings.language);
@@ -25,8 +25,8 @@ public:
     clientConnectTimeout = settings.clientConnectTimeout;
     clientConnectRetries = settings.clientConnectRetries;
   }
-  [[nodiscard]] PCBUAppStorage ToStorage() const {
-    auto settings = PCBUAppStorage();
+  [[nodiscard]] NexKeyAppStorage ToStorage() const {
+    auto settings = NexKeyAppStorage();
     settings.machineID = machineID.toStdString();
     settings.installedVersion = installedVersion.toStdString();
     settings.language = language.toStdString();
